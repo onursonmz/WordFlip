@@ -1,0 +1,41 @@
+[UYGULAMA ADI]
+WordFlip – Kelime Kartları
+
+[KISA AÇIKLAMA]
+İngilizce kelimeleri kartlarla öğren, klasörle, sınıfınla ortak liste oluştur.
+
+[TAM AÇIKLAMA]
+WordFlip, İngilizce kelimeleri kelime kartlarıyla (flashcard) kalıcı olarak öğrenmen için tasarlandı. Kartı çevir, anlamına bak; biliyorsan sağa, bilmiyorsan sola kaydır.
+
+KLASÖRLERLE DÜZENLE
+• A1, B1, Unit 1… istediğin kadar iç içe klasör oluştur
+• Sadece seçtiğin klasördeki kelimeleri çalış
+
+SINIFINLA ORTAK LİSTE
+• Bir grup oluştur, 6 haneli kodu arkadaşlarınla veya sınıfınla paylaş
+• Gruptaki herkes aynı listeye kelime ekleyebilir
+• Ezberlediğin kelimeler, favorilerin ve çalışma listen sadece sana özel kalır
+
+AKILLI TEKRAR
+• Kartlar her seferinde karışık gelir
+• Az önce gördüğün kelimeler sona, uzun süredir görmediklerin ve bilemediklerin öne gelir
+
+TOPLU EKLEME
+• Hocanın verdiği listeyi tek tek yazma: uygulamadaki talimatı kopyala, ChatGPT'ye listeyle birlikte ver, çıkan dosyayı yükle
+• Ya da her satıra "run = koşmak, işletmek" yaz, hepsi tek seferde eklensin
+
+YAPAY ZEKA DESTEĞİ (İSTEĞE BAĞLI)
+• Kelimeyi yaz, tüm anlamları listelensin; öğrenmek istediğin anlamı seç
+• Seçtiğin anlama uygun örnek cümle ve Türkçe çevirisi otomatik gelir
+• Okunuş Türkçe harflerle yazılır (ör. alter → oltır)
+• Bu özellik için ücretsiz bir Google Gemini API anahtarı gerekir
+
+OYUN MODU
+• İngilizce kelimeleri Türkçe anlamlarıyla eşleştirerek balon patlat
+
+VERİLERİN SENİN
+• Google ile giriş yap, kelimelerini tüm cihazlarında kullan; ya da misafir olarak hesapsız başla
+• Reklam yok
+• Hesabını ve tüm verilerini uygulama içinden istediğin an silebilirsin
+
+Öğrenciler, öğretmenler ve İngilizce kelime bilgisini geliştirmek isteyen herkes için.

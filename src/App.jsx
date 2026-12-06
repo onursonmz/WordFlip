@@ -8,6 +8,7 @@ import EditWord from './pages/EditWord';
 import Login from './pages/Login';
 import Profile from './pages/Profile';
 import Game from './pages/Game';
+import Import from './pages/Import';
 import './index.css';
 
 const ProtectedRoute = ({ children }) => {
@@ -26,6 +27,7 @@ function AppRoutes() {
                 <Route path="/edit/:id" element={<ProtectedRoute><EditWord /></ProtectedRoute>} />
                 <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
                 <Route path="/game" element={<ProtectedRoute><Game /></ProtectedRoute>} />
+                <Route path="/import" element={<ProtectedRoute><Import /></ProtectedRoute>} />
             </Routes>
         </WordProvider>
     );

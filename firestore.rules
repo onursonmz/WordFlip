@@ -1,0 +1,119 @@
+rules_version = '2';
+
+// WordFlip Firestore güvenlik kuralları
+// Firebase Console > Firestore Database > Kurallar (Rules) sekmesine yapıştırıp "Yayınla" deyin.
+//
+// Alan (space) mantığı:
+//   - Kişisel alan id'si = kullanıcının uid'si
+//   - Ortak grup id'si   = 6 haneli grup kodu (groups/{KOD})
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function groupPath(groupId) {
+      return /databases/$(database)/documents/groups/$(groupId);
+    }
+
+    // Kullanıcı bu alana erişebilir mi? (kendi kişisel alanı veya üyesi olduğu yeni tip grup)
+    function canAccessSpace(spaceId) {
+      return signedIn() && (
+        spaceId == request.auth.uid ||
+        (exists(groupPath(spaceId)) &&
+         get(groupPath(spaceId)).data.get('code', '') == spaceId &&
+         request.auth.uid in get(groupPath(spaceId)).data.members)
+      );
+    }
+
+    function isGroupOwner(spaceId) {
+      return spaceId != request.auth.uid &&
+        exists(groupPath(spaceId)) &&
+        get(groupPath(spaceId)).data.createdBy == request.auth.uid;
+    }
+
+    // ---------- Kullanıcılar ve kişisel ilerleme ----------
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+
+      match /progress/{wordId} {
+        allow read, write: if signedIn() && request.auth.uid == uid;
+      }
+    }
+
+    // ---------- Ortak gruplar ----------
+    match /groups/{groupId} {
+      // Koda sahip olan herkes grubu bulabilsin (katılmak için)
+      allow get: if signedIn();
+      allow list: if signedIn() && request.auth.uid in resource.data.members;
+
+      allow create: if signedIn()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.code == groupId
+        && request.resource.data.members == [request.auth.uid];
+
+      // Kurucu her şeyi değiştirebilir; diğerleri sadece kendini ekleyip çıkarabilir
+      allow update: if signedIn() && (
+        resource.data.createdBy == request.auth.uid ||
+        (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members']) &&
+          request.resource.data.members.toSet().difference(resource.data.members.toSet()).hasOnly([request.auth.uid]) &&
+          resource.data.members.toSet().difference(request.resource.data.members.toSet()).hasOnly([request.auth.uid])
+        )
+      );
+
+      allow delete: if signedIn() && resource.data.createdBy == request.auth.uid;
+    }
+
+    // ---------- Kelimeler ----------
+    match /words/{wordId} {
+      allow read: if canAccessSpace(resource.data.groupId);
+
+      allow create: if canAccessSpace(request.resource.data.groupId)
+        && request.resource.data.addedBy == request.auth.uid;
+
+      // Kelimeyi ekleyen, alan sahibi veya grup kurucusu düzenleyebilir.
+      // Grup üyeleri kelimeleri sadece klasörler arasında taşıyabilir.
+      allow update: if canAccessSpace(resource.data.groupId)
+        && canAccessSpace(request.resource.data.groupId)
+        && (
+          resource.data.groupId == request.auth.uid ||
+          resource.data.get('addedBy', '') == request.auth.uid ||
+          isGroupOwner(resource.data.groupId) ||
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['folderId'])
+        );
+
+      allow delete: if canAccessSpace(resource.data.groupId)
+        && (
+          resource.data.groupId == request.auth.uid ||
+          resource.data.get('addedBy', '') == request.auth.uid ||
+          isGroupOwner(resource.data.groupId)
+        );
+    }
+
+    // ---------- Klasörler ----------
+    match /folders/{folderId} {
+      allow read: if canAccessSpace(resource.data.spaceId);
+
+      allow create: if canAccessSpace(request.resource.data.spaceId)
+        && request.resource.data.createdBy == request.auth.uid;
+
+      allow update: if canAccessSpace(resource.data.spaceId)
+        && request.resource.data.spaceId == resource.data.spaceId
+        && (
+          resource.data.spaceId == request.auth.uid ||
+          resource.data.createdBy == request.auth.uid ||
+          isGroupOwner(resource.data.spaceId) ||
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['parentId'])
+        );
+
+      allow delete: if canAccessSpace(resource.data.spaceId)
+        && (
+          resource.data.spaceId == request.auth.uid ||
+          resource.data.createdBy == request.auth.uid ||
+          isGroupOwner(resource.data.spaceId)
+        );
+    }
+  }
+}

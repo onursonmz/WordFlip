@@ -1,36 +1,174 @@
-# Privacy Policy for WordFlip
+WORDFLIP PRIVACY POLICY / GİZLİLİK POLİTİKASI
+Effective Date / Yürürlük Tarihi: December 6, 2026 / 6 Aralık 2026
 
-**Effective Date:** March 27, 2026
+(Türkçe metin aşağıdadır.)
 
-At **WordFlip**, we provide a flashcard and vocabulary learning application. We take your privacy seriously and this policy explains how we handle your data to comply with Google Play's latest standards.
+==============================================================
+ENGLISH
+==============================================================
 
----
+WordFlip is a vocabulary flashcard app developed by Onur Sönmez. This policy
+explains what information the app collects, how it is used and how you can
+delete it.
 
-## 1. Information We Collect
-To provide cloud synchronization and social features, WordFlip collects the following information when you sign in via Google (Firebase Authentication):
-*   **Name & Email Address:** Used to identify your account and personalize your experience.
-*   **User IDs:** A unique identifier provided by Firebase to link your vocabulary lists to your account.
-*   **Profile Photo:** We store your Google profile photo URL to display your avatar within the app.
+1. INFORMATION WE COLLECT
 
-## 2. How We Use Your Information (Purposes)
-*   **App Functionality:** To save and synchronize your words across multiple devices.
-*   **Account Management:** To manage your registration, login, and personalized settings.
-*   **Friend Groups:** Your Display Name and User ID are used to allow you to join or create shared vocabulary groups with friends.
+WordFlip can be used in two modes:
 
-## 3. Data Storage & Security
-*   **Cloud Storage:** Your word lists and profile data are stored securely on **Google Firebase Firestore**. All data is encrypted in transit.
-*   **Local Storage:** Vocabulary data for "Guest Mode" users is stored locally on the device (localStorage) and never leaves the device.
+- Guest Mode: All your data (words, folders and learning progress) is stored
+  only on your device. Nothing is sent to our servers.
 
-## 4. Third-Party Services
-We use **Google Firebase** for authentication, database, and hosting. These services are subject to the [Google Privacy Policy](https://policies.google.com/privacy).
+- Account Mode (Sign in with Google): We use Google Firebase to manage your
+  account and store your data so it is available on all your devices. We store:
+    * Your name, email address and profile photo URL (from Google Sign-In)
+    * A unique user ID created by Firebase
+    * The words, meanings, example sentences and folders you create
+    * Your learning progress (memorized, favorites, study list and when you
+      last reviewed each word)
+    * The shared groups you create or join
 
-## 5. Data Retention & Deletion (Your Rights)
-**User Data Deletion:** We provide a clear way for you to delete your data.
-*   You can delete your account and all associated vocabulary data directly from the **Profile** section within the WordFlip app.
-*   Upon clicking "Delete My Account," your personal data will be anonymized or permanently deleted from our servers.
-*   If you have trouble deleting your account, you can contact us at **onur.snmz98@gmail.com** (Please replace with your real email).
+2. HOW WE USE YOUR INFORMATION
 
-## 6. Contact Us
-If you have any questions or requests regarding your data, please reach out:
-*   **Developer:** Onur Sonmez
-*   **Email:** onur.snmz98@gmail.com
+- To provide the app's features and sync your words and progress across your
+  devices.
+- To let you create and join shared word groups.
+- We do not sell your data, show ads or use your data for advertising.
+
+3. SHARED GROUPS
+
+You can create a group and share its 6-character code, or join a group with a
+code. When you are in a group:
+- Words you add to the group, together with your display name, are visible to
+  all members of that group.
+- Your learning progress (memorized, favorites, study list) stays private and
+  is never shown to other members.
+- Words in your personal space are never visible to anyone else.
+- You can leave a group at any time from the Profile page.
+
+4. AI FEATURES (OPTIONAL)
+
+If you enter your own Google Gemini API key, the English word you type is sent
+to Google's Gemini service to suggest meanings, example sentences and
+pronunciation. Your API key is stored only on your device and is never sent to
+our servers.
+
+5. THIRD-PARTY SERVICES
+
+- Google Firebase (Authentication and Cloud Firestore): account management and
+  data storage. Data is encrypted in transit.
+- Google Gemini API: only if you choose to use AI features with your own key.
+
+These services are provided by Google and are subject to the Google Privacy
+Policy: https://policies.google.com/privacy
+
+6. DATA DELETION
+
+- Delete everything: Profile > "Delete my account and all my data" permanently
+  deletes your account, personal words, folders and learning progress, and
+  removes you from all groups.
+- Reset: Profile > Settings lets you reset your progress or delete all your
+  personal words without deleting your account.
+- Words you added to a shared group belong to that group and can be deleted by
+  you or the group creator.
+- You can also request deletion by email at onur.snmz98@gmail.com. We will
+  process the request within 30 days.
+
+7. CHILDREN'S PRIVACY
+
+WordFlip is not directed at children under 13, and we do not knowingly collect
+personal information from children under 13.
+
+8. CHANGES TO THIS POLICY
+
+We may update this policy when the app changes. The effective date at the top
+shows the latest version.
+
+9. CONTACT
+
+Developer: Onur Sönmez
+Email: onur.snmz98@gmail.com
+
+
+==============================================================
+TÜRKÇE
+==============================================================
+
+WordFlip, Onur Sönmez tarafından geliştirilen bir kelime kartı uygulamasıdır.
+Bu politika, uygulamanın hangi bilgileri topladığını, nasıl kullandığını ve
+bunları nasıl silebileceğinizi açıklar.
+
+1. TOPLANAN BİLGİLER
+
+- Misafir Modu: Tüm verileriniz (kelimeler, klasörler, öğrenme ilerlemesi)
+  yalnızca cihazınızda saklanır, sunucularımıza gönderilmez.
+
+- Hesap Modu (Google ile Giriş): Hesabınızı yönetmek ve verilerinizi
+  cihazlarınız arasında senkronize etmek için Google Firebase kullanılır.
+  Şunlar saklanır:
+    * Adınız, e-posta adresiniz ve profil fotoğrafı bağlantınız (Google
+      girişinden gelir)
+    * Firebase'in oluşturduğu benzersiz kullanıcı kimliği
+    * Eklediğiniz kelimeler, anlamlar, örnek cümleler ve klasörler
+    * Öğrenme ilerlemeniz (ezberlenen, favori, çalışma listesi ve son tekrar
+      zamanı)
+    * Oluşturduğunuz veya katıldığınız ortak gruplar
+
+2. BİLGİLERİN KULLANIMI
+
+- Uygulama özelliklerini sunmak ve kelimelerinizi cihazlarınız arasında
+  senkronize etmek.
+- Ortak kelime grupları oluşturmanızı ve gruplara katılmanızı sağlamak.
+- Verileriniz satılmaz, reklam gösterilmez ve reklam amacıyla kullanılmaz.
+
+3. ORTAK GRUPLAR
+
+- Bir gruba eklediğiniz kelimeler, görünen adınızla birlikte o grubun tüm
+  üyelerine görünür.
+- Öğrenme ilerlemeniz (ezber, favori, çalışma listesi) size özeldir, diğer
+  üyelere gösterilmez.
+- Kişisel alanınızdaki kelimeleri başka kimse göremez.
+- Profil sayfasından istediğiniz zaman gruptan ayrılabilirsiniz.
+
+4. YAPAY ZEKA ÖZELLİKLERİ (İSTEĞE BAĞLI)
+
+Kendi Google Gemini API anahtarınızı girerseniz, yazdığınız İngilizce kelime
+anlam, örnek cümle ve okunuş önerisi almak için Google Gemini servisine
+gönderilir. API anahtarınız yalnızca cihazınızda saklanır, sunucularımıza
+gönderilmez.
+
+5. ÜÇÜNCÜ TARAF HİZMETLER
+
+- Google Firebase (Authentication ve Cloud Firestore): hesap yönetimi ve veri
+  saklama. Veriler aktarım sırasında şifrelenir.
+- Google Gemini API: yalnızca yapay zeka özelliğini kendi anahtarınızla
+  kullanırsanız.
+
+Bu hizmetler Google Gizlilik Politikası'na tabidir:
+https://policies.google.com/privacy
+
+6. VERİ SİLME
+
+- Her şeyi silme: Profil > "Hesabımı ve Tüm Verilerimi Kalıcı Olarak Sil"
+  hesabınızı, kişisel kelimelerinizi, klasörlerinizi ve ilerlemenizi kalıcı
+  olarak siler ve sizi tüm gruplardan çıkarır.
+- Sıfırlama: Profil > Ayarlar bölümünden hesabınızı silmeden ilerlemenizi veya
+  kişisel kelimelerinizi sıfırlayabilirsiniz.
+- Ortak gruba eklediğiniz kelimeler gruba aittir; bunları siz veya grubu kuran
+  kişi silebilir.
+- Silme talebinizi onur.snmz98@gmail.com adresine e-posta ile de
+  iletebilirsiniz; talepler 30 gün içinde işlenir.
+
+7. ÇOCUKLARIN GİZLİLİĞİ
+
+WordFlip 13 yaş altındaki çocuklara yönelik değildir ve bilerek 13 yaş altı
+çocuklardan kişisel bilgi toplamaz.
+
+8. DEĞİŞİKLİKLER
+
+Uygulama değiştikçe bu politika güncellenebilir. En güncel sürüm, üstteki
+yürürlük tarihiyle belirtilir.
+
+9. İLETİŞİM
+
+Geliştirici: Onur Sönmez
+E-posta: onur.snmz98@gmail.com

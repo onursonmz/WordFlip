@@ -24,6 +24,8 @@ const Login = () => {
             console.error(error);
             if (error.code === 'auth/popup-blocked') {
                 setLoginError('Tarayıcınız pop-up pencereleri engelledi. Lütfen izin verin.');
+            } else if (error.code === 'auth/unauthorized-domain') {
+                setLoginError(`"${window.location.hostname}" adresinden Google girişine izin verilmiyor. Bilgisayarda http://localhost:5173 adresini kullan ya da Firebase Console > Authentication > Settings > Authorized domains bölümüne "${window.location.hostname}" ekle.`);
             } else if (error.code === 'auth/configuration-not-found' || error.message.includes('configuration')) {
                 setLoginError('Firebase Console üzerinde Authentication -> Google girişi aktif edilmemiş gibi görünüyor.');
             } else {

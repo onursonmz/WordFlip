@@ -16,7 +16,8 @@ const balloonColors = ['#ef4444', '#f97316', '#10b981', '#3b82f6', '#8b5cf6', '#
 
 const Game = () => {
     const navigate = useNavigate();
-    const { words } = useWords();
+    // Oyun, açık olan klasördeki (alt klasörler dahil) kelimelerle oynanır
+    const { scopedWords: words } = useWords();
     
     const [currentBatch, setCurrentBatch] = useState([]);
     const [turkishTargets, setTurkishTargets] = useState([]);
@@ -77,7 +78,7 @@ const Game = () => {
                     <h2>Balon Patlatma</h2>
                 </div>
                 <div style={{ fontSize: '4rem', marginBottom: '20px' }}>🎈</div>
-                <p style={{ color: 'var(--text-muted)' }}>Bu harika oyunu oynayabilmek için listende en az 5 kelimen olmalı!</p>
+                <p style={{ color: 'var(--text-muted)' }}>Bu harika oyunu oynayabilmek için açık olan klasörde en az 5 kelimen olmalı!</p>
              </div>
         );
     }

@@ -1,7 +1,7 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { auth, googleProvider, db } from '../config/firebase';
-import { signInWithPopup, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithCredential } from 'firebase/auth';
-import { doc, setDoc, onSnapshot } from 'firebase/firestore';
+import { signInWithPopup, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithCredential, deleteUser } from 'firebase/auth';
+import { doc, setDoc, deleteDoc, onSnapshot } from 'firebase/firestore';
 import { Capacitor } from '@capacitor/core';
 import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
 
@@ -24,6 +24,7 @@ export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [userData, setUserData] = useState(null);
     const [loading, setLoading] = useState(true);
+    const deletingRef = useRef(false);
 
     useEffect(() => {
         const isGuestMode = localStorage.getItem('wordflip_guest_mode') === 'true';
@@ -31,45 +32,44 @@ export const AuthProvider = ({ children }) => {
         if (isGuestMode) {
             const guestUser = { uid: 'guest-local', displayName: 'Misafir Öğrenci', isGuest: true };
             setUser(guestUser);
-            setUserData({ ...guestUser, color: '#94a3b8', friendGroupId: null });
+            setUserData({ ...guestUser, color: '#94a3b8' });
             setLoading(false);
             return;
         }
 
-        const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+        let unsubData = null;
+        const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+            if (unsubData) {
+                unsubData();
+                unsubData = null;
+            }
             if (firebaseUser) {
                 setUser(firebaseUser);
                 const userRef = doc(db, 'users', firebaseUser.uid);
-                
-                const unsubData = onSnapshot(userRef, async (docSnap) => {
+
+                unsubData = onSnapshot(userRef, async (docSnap) => {
                     if (docSnap.exists()) {
                         setUserData(docSnap.data());
-                    } else {
+                    } else if (!deletingRef.current) {
                         const newUserData = {
                             uid: firebaseUser.uid,
                             displayName: firebaseUser.displayName || 'Kullanıcı',
                             email: firebaseUser.email,
                             photoURL: firebaseUser.photoURL,
-                            color: getRandomColor(),
-                            friendGroupId: null
+                            color: getRandomColor()
                         };
-                        await setDoc(userRef, newUserData);
-
-                        const groupRef = doc(db, 'groups', firebaseUser.uid);
-                        await setDoc(groupRef, {
-                            id: firebaseUser.uid,
-                            name: `${firebaseUser.displayName?.split(' ')[0] || 'Benim'}'in Grubu`,
-                            createdBy: firebaseUser.uid,
-                            members: [firebaseUser.uid],
-                            maxMembers: 5
-                        });
-
                         setUserData(newUserData);
+                        try {
+                            await setDoc(userRef, newUserData);
+                        } catch (error) {
+                            console.error('Kullanıcı kaydı oluşturulamadı:', error);
+                        }
                     }
                     setLoading(false);
+                }, (error) => {
+                    console.error('Kullanıcı verisi alınamadı:', error);
+                    setLoading(false);
                 });
-
-                return () => unsubData();
             } else {
                 setUser(null);
                 setUserData(null);
@@ -77,7 +77,10 @@ export const AuthProvider = ({ children }) => {
             }
         });
 
-        return () => unsubscribe && unsubscribe();
+        return () => {
+            unsubscribe();
+            if (unsubData) unsubData();
+        };
     }, []);
 
     const signInWithGoogle = async () => {
@@ -112,33 +115,41 @@ export const AuthProvider = ({ children }) => {
             localStorage.removeItem('wordflip_guest_mode');
             window.location.reload();
         } else {
+            if (Capacitor.isNativePlatform()) {
+                try { await FirebaseAuthentication.signOut(); } catch { /* yoksay */ }
+            }
             await signOut(auth);
         }
     };
 
-    const updateGroup = async (newGroupId) => {
-        if (!user || user.isGuest) return;
-        const userRef = doc(db, 'users', user.uid);
-        await setDoc(userRef, { friendGroupId: newGroupId }, { merge: true });
-    };
-
+    // Kelime/klasör verileri WordContext.deleteAllPersonalData ile önceden silinmelidir.
+    // Bu fonksiyon kullanıcı kaydını ve Firebase hesabını siler.
     const deleteAccount = async () => {
-        if (!user || user.isGuest) return;
-        const confirmDelete = window.confirm("Hesabınızı ve tüm kelimelerinizi kalıcı olarak silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.");
-        if (confirmDelete) {
-            try {
-                const userRef = doc(db, 'users', user.uid);
-                await setDoc(userRef, { deleted: true, email: 'deleted@wordflip.com', displayName: 'Silinmiş Kullanıcı' }, { merge: true });
-                await logout();
-            } catch (error) {
-                console.error("Delete Error:", error);
-                alert("Hata: Hesabınız silinemedi. Lütfen tekrar deneyin.");
-            }
+        if (!user) return;
+        if (user.isGuest) {
+            localStorage.removeItem('wordflip_guest_mode');
+            window.location.reload();
+            return;
+        }
+        deletingRef.current = true;
+        try {
+            await deleteDoc(doc(db, 'users', user.uid));
+        } catch (error) {
+            console.error('Kullanıcı kaydı silinemedi:', error);
+        }
+        try {
+            await deleteUser(auth.currentUser);
+        } catch (error) {
+            // Uzun süredir giriş yapılmadıysa Firebase yeniden giriş ister; veriler zaten silindi, çıkış yapıyoruz.
+            console.error('Firebase hesabı silinemedi:', error);
+            await logout();
+        } finally {
+            deletingRef.current = false;
         }
     };
 
     return (
-        <AuthContext.Provider value={{ user, userData, loading, signInWithGoogle, loginAsGuest, logout, updateGroup, deleteAccount }}>
+        <AuthContext.Provider value={{ user, userData, loading, signInWithGoogle, loginAsGuest, logout, deleteAccount }}>
             {!loading && children}
         </AuthContext.Provider>
     );
